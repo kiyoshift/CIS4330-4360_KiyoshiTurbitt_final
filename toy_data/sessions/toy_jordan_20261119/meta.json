@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "synthetic": true,
+  "note": "Made-up day of Jordan Reyes, for demos and judging the map's look. Never use for training or evaluation.",
+  "format": "trips_stays",
+  "start_wall_clock_ms": 1795090290612,
+  "start_elapsed_realtime_ns": 1830612051000,
+  "end_wall_clock_ms": 1795150932417,
+  "end_elapsed_realtime_ns": 62472417357000,
+  "clean_stop": true
+}

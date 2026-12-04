@@ -1,0 +1,27 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Always light, like the map; one muted blue accent instead of Material's default purple. -->
+    <style name="Base.Theme.Wanderlog" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/accent_light</item>
+        <item name="colorOnPrimaryContainer">@color/accent_dark</item>
+        <item name="colorSecondaryContainer">@color/accent_light</item>
+        <item name="colorOnSecondaryContainer">@color/accent_dark</item>
+        <!-- Plain white instead of Material's faintly pink default. -->
+        <item name="android:colorBackground">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+    </style>
+
+    <style name="Theme.Wanderlog" parent="Base.Theme.Wanderlog" />
+
+    <!-- The journal screen: the app's own theme, full screen, sliding in and out. -->
+    <style name="Theme.Wanderlog.Journal" parent="Theme.Wanderlog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowAnimationStyle">@style/JournalAnimation</item>
+    </style>
+
+    <style name="JournalAnimation">
+        <item name="android:windowEnterAnimation">@anim/journal_enter</item>
+        <item name="android:windowExitAnimation">@anim/journal_exit</item>
+    </style>
+</resources>

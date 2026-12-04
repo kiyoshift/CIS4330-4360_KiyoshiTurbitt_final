@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "synthetic": true,
+  "note": "Made-up session for showing the map. Never use for training or evaluation.",
+  "start_wall_clock_ms": 1795273200000,
+  "start_elapsed_realtime_ns": 711932000000000,
+  "end_wall_clock_ms": 1795275707000,
+  "end_elapsed_realtime_ns": 714439000000000,
+  "gps_interval_ms": 1000,
+  "clean_stop": true
+}
