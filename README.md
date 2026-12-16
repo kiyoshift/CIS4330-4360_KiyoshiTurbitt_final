@@ -2,6 +2,8 @@
 
 WanderLog is an Android app (written in Kotlin) that builds a mental map of the city from your phone's sensors. It logs where you go and how you get there (still, walking, or driving), and shows your paths, the places you have named, and a "fog of war" over Philadelphia. The fog clears more where you walked or spent time than where you only drove through, so the map highlights the parts of the city you actually know.
 
+<p align="center" display="flex"><img src="screenshots/day_trips_2d.png" width="30%" alt="One day's trips by transport mode (2D)">&nbsp;&nbsp;&nbsp; <img src="screenshots/day_trips_3d.png" width="30%" alt="Another day's trips by transport mode (3D)">&nbsp;&nbsp;&nbsp; <img src="screenshots/3d_places.png" width="30%" alt="3D view with named places"> </p>
+
 This is a solo project for CIS 4360: Smart Sensing and Devices (Fall 2026). The target device is a TCL K33 running Android 15.
 
 Additional info on the project in [presentation](presentation/wanderlog_presentation.pptx)
@@ -21,6 +23,8 @@ The app works in seven steps, in the order that the data flows through them.
 7. **Smart GPS sampling:** GPS is sampled more or less depending on the mode of transport, with an extra fix at gyroscope-detected turns while driving. It was evaluated by replaying recorded data and does not run live yet.
 
 ## Results
+
+<p align="center"> <img src="training/results/confusion_accel_smoothed.png" width="45%" alt="WanderLog decision tree confusion matrix">&nbsp;&nbsp;&nbsp; <img src="training/results/google_matrix.png" width="45%" alt="Google Activity Recognition confusion matrix"> </p>
 
 The decision tree reaches 0.80 macro F1 (leave-one-session-out over 10 sessions), tying Google's Activity Recognition; its weak spot is still, where a phone on a desk can look like driving. Smoothing fixes short flickers (a drive goes from 12 pieces to about 2) but not these longer stretches. In the GPS replay, sampling by mode plus gyroscope turns takes 5.9% of the fixes with a worst-1% path error of 6 m. Details are in the presentation and in `training/results/` (`report.md`, `google.md`, and `sampling.md`).
 
