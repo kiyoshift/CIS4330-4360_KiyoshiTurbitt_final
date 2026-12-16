@@ -6,9 +6,9 @@ WanderLog is an Android app (written in Kotlin) that builds a mental map of the 
 
 This is a solo project for CIS 4360: Smart Sensing and Devices (Fall 2026). The target device is a TCL K33 running Android 15.
 
-Additional info on the project in [presentation](presentation/wanderlog_presentation.pptx)
+More info on the project in [presentation (.pdf)](presentation/wanderlog_presentation.pdf).
 
-Claude Code assisted in code review and helped writing all components, like the map and the journal. It also wrote unit tests and generated the simulated toy data. (All design decisions and sensing content by me.)
+I designed the sensing pipeline, features, model, and evaluation. Claude Code wrote most of the Android code (map, journal), the unit tests, and the toy data generator, and helped with code review.
 
 ## Components
 
@@ -16,7 +16,7 @@ The app works in seven steps, in the order that the data flows through them.
 
 1. **Logging:** A foreground service records raw sensor data. It continually logs the accelerometer (100 Hz), gyroscope (50 Hz), and GPS (1Hz), and the screen state. While recording, the data gatherer labels the current method of transport (still, walking, or driving) as ground truth. Google's Activity Recognition estimates were logged as a baseline to compare against later.
 2. **Cleaning the track:** GPS fixes with an accuracy worse than 50 m are dropped. No GPS interpolation.
-3. **Stays and trips:** A stay is defined when the 60-second average position moves no more than 30 m over 2 minutes, with no driving at any point. Any movement in between stays are defined as trips. Places are manually pinned and named locations on the map. Any stay inside a place's radius counts as a visit.
+3. **Stays and trips:** A stay is defined when the 60-second average position moves no more than 30 m over 2 minutes, with no driving at any point. Movement in between stays is defined as a trip. Places are manually pinned and named locations on the map. Any stay inside a place's radius counts as a visit.
 4. **Transport mode classifier:** A decision tree was trained in Python and generated as Kotlin code, classifying 4-second overlapping windows of accelerometer data as still, walking, or driving, without GPS. A smoothing step then reduces fragmentation.
 5. **Map:** A street map of Philadelphia is rendered using MapLibre and OpenFreeMap tiles. It shows the user's location, named places, and trips filtered by time. A "Predicted" switch draws trips with the classifier's modes instead of the labels, and stops can hold journal notes.
 6. **Fog of war:** Calculated by hand-tuned formula. Uses Perlin noise. Trips clear the cells they cross, with walking clearing more than driving. Stays also clear a circle around them depending on how long the stays lasted.
